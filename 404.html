@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="id" data-bs-theme="light">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>404 — Halaman Tidak Ditemukan | PAC IPNU IPPNU Kecamatan Sukun</title>
+		<meta name="robots" content="noindex, nofollow" />
+		<meta name="theme-color" content="#047857" />
+		<link rel="icon" type="image/png" href="/assets/media/logos/logo_pac_suku.png" />
+		<link rel="apple-touch-icon" href="/assets/media/logos/logo_pac_suku.png" />
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+		<style>
+			:root {
+				--nu-primary: #047857;
+				--nu-primary-dark: #065F46;
+				--nu-primary-light: #ECFDF5;
+				--nu-gold: #F59E0B;
+				--bg-page: #F9FAFB;
+				--bg-card: #FFFFFF;
+				--text-main: #0F172A;
+				--text-muted: #64748B;
+				--border-soft: #E2E8F0;
+			}
+
+			[data-bs-theme="dark"] {
+				--bg-page: #0F172A;
+				--bg-card: #1E293B;
+				--text-main: #F8FAFC;
+				--text-muted: #94A3B8;
+				--border-soft: #334155;
+			}
+
+			* {
+				box-sizing: border-box;
+				margin: 0;
+				padding: 0;
+			}
+
+			body {
+				font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+				background-color: var(--bg-page);
+				color: var(--text-main);
+				min-height: 100vh;
+				display: flex;
+				align-items: center;
+				justify-content: center;
+				padding: 1.5rem;
+			}
+
+			.card-404 {
+				width: 100%;
+				max-width: 480px;
+				background-color: var(--bg-card);
+				border: 1px solid var(--border-soft);
+				border-radius: 1.25rem;
+				padding: 2.5rem 2rem;
+				text-align: center;
+				box-shadow: 0 20px 45px rgba(15, 23, 42, 0.08);
+			}
+
+			.logo-wrap {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				margin-bottom: 1.5rem;
+				padding: 0.5rem 0.75rem;
+				border-radius: 0.85rem;
+			}
+
+			[data-bs-theme="dark"] .logo-wrap {
+				background-color: rgba(255, 255, 255, 0.94);
+				box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+			}
+
+			.logo-wrap img {
+				height: 56px;
+				width: auto;
+				object-fit: contain;
+				display: block;
+			}
+
+			.code-404 {
+				font-size: 4.5rem;
+				font-weight: 800;
+				line-height: 1;
+				letter-spacing: -0.04em;
+				background: linear-gradient(135deg, #047857 0%, #10B981 55%, #F59E0B 100%);
+				-webkit-background-clip: text;
+				background-clip: text;
+				-webkit-text-fill-color: transparent;
+				margin-bottom: 0.75rem;
+			}
+
+			h1 {
+				font-size: 1.45rem;
+				font-weight: 700;
+				margin-bottom: 0.75rem;
+			}
+
+			p {
+				font-size: 0.95rem;
+				line-height: 1.65;
+				color: var(--text-muted);
+				margin-bottom: 1.75rem;
+			}
+
+			.btn-home {
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				gap: 0.5rem;
+				padding: 0.85rem 1.75rem;
+				border-radius: 0.75rem;
+				background-color: var(--nu-primary);
+				color: #FFFFFF;
+				text-decoration: none;
+				font-weight: 700;
+				font-size: 0.95rem;
+				transition: background-color 0.2s ease, transform 0.2s ease;
+			}
+
+			.btn-home:hover {
+				background-color: var(--nu-primary-dark);
+				transform: translateY(-2px);
+			}
+
+			.org-footer {
+				margin-top: 1.75rem;
+				font-size: 0.8rem;
+				color: var(--text-muted);
+			}
+		</style>
+		<script>
+			(function () {
+				var savedTheme = localStorage.getItem("pac_sukun_theme") || "light";
+				document.documentElement.setAttribute("data-bs-theme", savedTheme);
+			})();
+		</script>
+	</head>
+	<body>
+		<main class="card-404">
+			<div class="logo-wrap">
+				<img src="/assets/media/logos/logo_pac_suku.png" alt="Logo PAC IPNU IPPNU Kecamatan Sukun" />
+			</div>
+			<div class="code-404">404</div>
+			<h1>Halaman Tidak Ditemukan</h1>
+			<p>
+				Maaf, halaman yang Anda cari tidak tersedia atau sudah dipindahkan. Silakan kembali ke halaman utama PAC IPNU IPPNU Kecamatan Sukun.
+			</p>
+			<a href="/" class="btn-home">
+				<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+					<path d="M19 12H5"></path>
+					<path d="m12 19-7-7 7-7"></path>
+				</svg>
+				Kembali ke Beranda
+			</a>
+			<div class="org-footer">PAC IPNU IPPNU Kecamatan Sukun &bull; Belajar, Berjuang, Bertakwa</div>
+		</main>
+	</body>
+</html>
