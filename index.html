@@ -1,0 +1,1366 @@
+<!DOCTYPE html>
+<html lang="id">
+	<!--begin::Head-->
+	<head>
+		<meta charset="utf-8" />
+		<title>PAC IPNU IPPNU Kecamatan Sukun — Belajar, Berjuang, Bertakwa</title>
+		<meta name="description" content="Website Resmi Pimpinan Anak Cabang (PAC) IPNU IPPNU Kecamatan Sukun, Kota Malang. Wadah kaderisasi, dakwah, dan pengembangan potensi pelajar Nahdlatul Ulama." />
+		<meta name="keywords" content="IPNU, IPPNU, PAC Sukun, Pelajar NU, Nahdlatul Ulama, Sukun Malang, Kaderisasi, MAKESTA, LAKMUD" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+
+		<!-- =====================================================================
+		     FAVICON: Logo PAC IPNU IPPNU Kecamatan Sukun
+		     ===================================================================== -->
+		<link rel="shortcut icon" href="assets/media/logos/logo_pac_suku.png" />
+
+		<!--begin::Fonts(mandatory for all pages)-->
+		<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" />
+		<!--end::Fonts-->
+
+		<!--begin::Global Stylesheets Bundle(mandatory for Metronic)-->
+		<link href="assets/plugins/global/plugins.bundle.css" rel="stylesheet" type="text/css" />
+		<link href="assets/css/style.bundle.css" rel="stylesheet" type="text/css" />
+		<!--end::Global Stylesheets Bundle-->
+
+		<!--begin::Custom Styles (Minimal CSS untuk Tema Hijau NU & Aksen Emas)-->
+		<style>
+			:root {
+				--nu-primary: #047857;
+				--nu-primary-dark: #065F46;
+				--nu-primary-light: #ECFDF5;
+				--nu-gold: #F59E0B;
+				--nu-gold-dark: #D97706;
+				--nu-gold-light: #FEF3C7;
+				--nu-bg-alt: #F9FAFB;
+			}
+
+			html {
+				scroll-behavior: smooth;
+			}
+
+			body {
+				font-family: 'Inter', sans-serif;
+				background-color: #FFFFFF;
+				color: #1E293B;
+			}
+
+			/* Override warna aksen primary & button agar selaras dengan Hijau NU (#047857) */
+			.text-nu-primary {
+				color: var(--nu-primary) !important;
+			}
+
+			.text-nu-gold {
+				color: var(--nu-gold) !important;
+			}
+
+			.bg-nu-primary {
+				background-color: var(--nu-primary) !important;
+			}
+
+			.bg-nu-alt {
+				background-color: var(--nu-bg-alt) !important;
+			}
+
+			.bg-nu-light {
+				background-color: var(--nu-primary-light) !important;
+			}
+
+			.bg-nu-gold-light {
+				background-color: var(--nu-gold-light) !important;
+			}
+
+			.btn-nu-primary {
+				background-color: var(--nu-primary);
+				border-color: var(--nu-primary);
+				color: #FFFFFF;
+			}
+
+			.btn-nu-primary:hover,
+			.btn-nu-primary:focus {
+				background-color: var(--nu-primary-dark);
+				border-color: var(--nu-primary-dark);
+				color: #FFFFFF;
+			}
+
+			.btn-outline-nu {
+				background-color: transparent;
+				border: 1.5px solid var(--nu-primary);
+				color: var(--nu-primary);
+			}
+
+			.btn-outline-nu:hover,
+			.btn-outline-nu:focus {
+				background-color: var(--nu-primary-light);
+				border-color: var(--nu-primary-dark);
+				color: var(--nu-primary-dark);
+			}
+
+			.btn-nu-gold {
+				background-color: var(--nu-gold);
+				border-color: var(--nu-gold);
+				color: #111827;
+			}
+
+			.btn-nu-gold:hover,
+			.btn-nu-gold:focus {
+				background-color: var(--nu-gold-dark);
+				border-color: var(--nu-gold-dark);
+				color: #FFFFFF;
+			}
+
+			/* Navbar: normal di area Beranda, fixed on top setelah melewati Beranda */
+			.nu-navbar {
+				position: relative;
+				background-color: rgba(255, 255, 255, 0.96);
+				backdrop-filter: blur(8px);
+				border-bottom: 1px solid #E5E7EB;
+				transition: box-shadow 0.25s ease, background-color 0.25s ease;
+				z-index: 1030;
+			}
+
+			.nu-navbar.is-on-top {
+				position: fixed;
+				top: 0;
+				left: 0;
+				right: 0;
+				box-shadow: 0 8px 28px rgba(4, 120, 87, 0.12);
+				animation: nuNavSlideDown 0.3s ease-out forwards;
+			}
+
+			@keyframes nuNavSlideDown {
+				from {
+					transform: translateY(-100%);
+					opacity: 0.85;
+				}
+				to {
+					transform: translateY(0);
+					opacity: 1;
+				}
+			}
+
+			/* Animasi Heading Berwarna & Bergerak */
+			.nu-heading-anim {
+				background: linear-gradient(90deg, #064E3B 0%, #047857 25%, #10B981 50%, #F59E0B 75%, #047857 100%);
+				background-size: 200% auto;
+				-webkit-background-clip: text;
+				background-clip: text;
+				-webkit-text-fill-color: transparent;
+				animation: nuTextShimmer 5s linear infinite;
+			}
+
+			.nu-heading-anim-light {
+				background: linear-gradient(90deg, #FFFFFF 0%, #FDE68A 35%, #F59E0B 65%, #FFFFFF 100%);
+				background-size: 200% auto;
+				-webkit-background-clip: text;
+				background-clip: text;
+				-webkit-text-fill-color: transparent;
+				animation: nuTextShimmer 4.5s linear infinite;
+			}
+
+			@keyframes nuTextShimmer {
+				0% {
+					background-position: 0% center;
+				}
+				100% {
+					background-position: 200% center;
+				}
+			}
+
+			/* Tombol dengan Cahaya Berputar Mengelilingi Tepian */
+			.btn-glow-orbit {
+				position: relative;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				padding: 2.5px;
+				border-radius: 0.75rem;
+				overflow: hidden;
+				z-index: 1;
+				box-shadow: 0 6px 20px rgba(4, 120, 87, 0.25);
+				transition: transform 0.25s ease, box-shadow 0.25s ease;
+				text-decoration: none;
+			}
+
+			.btn-glow-orbit:hover {
+				transform: translateY(-2px);
+				box-shadow: 0 10px 28px rgba(245, 158, 11, 0.35);
+			}
+
+			.btn-glow-orbit::before {
+				content: "";
+				position: absolute;
+				width: 240%;
+				height: 240%;
+				top: 50%;
+				left: 50%;
+				background: conic-gradient(
+					from 0deg,
+					transparent 0deg 70deg,
+					#F59E0B 115deg,
+					#34D399 175deg,
+					#FDE68A 225deg,
+					transparent 275deg 360deg
+				);
+				transform: translate(-50%, -50%) rotate(0deg);
+				animation: nuOrbitSpin 2.6s linear infinite;
+				z-index: -1;
+			}
+
+			.btn-glow-orbit.is-pill,
+			.btn-glow-orbit.is-pill .btn-glow-orbit-inner {
+				border-radius: 50rem;
+			}
+
+			.btn-glow-orbit-inner {
+				position: relative;
+				display: inline-flex;
+				align-items: center;
+				justify-content: center;
+				width: 100%;
+				border-radius: calc(0.75rem - 2px);
+				z-index: 1;
+			}
+
+			@keyframes nuOrbitSpin {
+				0% {
+					transform: translate(-50%, -50%) rotate(0deg);
+				}
+				100% {
+					transform: translate(-50%, -50%) rotate(360deg);
+				}
+			}
+
+			.nu-navbar .menu-link {
+				color: #374151;
+				transition: color 0.2s ease;
+			}
+
+			.nu-navbar .menu-link:hover,
+			.nu-navbar .menu-link.active {
+				color: var(--nu-primary) !important;
+			}
+
+			/* Hover halus pada card Departemen & Statistik + Watermark Ikon */
+			.nu-card-hover {
+				transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+			}
+
+			.nu-card-hover:hover {
+				transform: translateY(-4px);
+				box-shadow: 0 12px 28px rgba(4, 120, 87, 0.1) !important;
+				border-color: rgba(4, 120, 87, 0.35) !important;
+			}
+
+			.nu-card-bg-icon {
+				position: absolute;
+				bottom: -18px;
+				right: -12px;
+				opacity: 0.065;
+				pointer-events: none;
+				z-index: 0;
+				transition: transform 0.35s ease, opacity 0.35s ease;
+			}
+
+			.nu-card-bg-icon i {
+				font-size: 7.5rem;
+				line-height: 1;
+			}
+
+			.nu-card-hover:hover .nu-card-bg-icon {
+				opacity: 0.11;
+				transform: scale(1.08) rotate(-6deg);
+			}
+
+			/* Banner Agenda Terdekat */
+			.nu-agenda-banner {
+				background: linear-gradient(135deg, #064E3B 0%, #047857 60%, #059669 100%);
+			}
+
+			/* Efek hover halus pada Galeri Kegiatan */
+			.nu-gallery-item {
+				overflow: hidden;
+				border-radius: 0.75rem;
+			}
+
+			.nu-gallery-item img {
+				transition: transform 0.4s ease;
+				object-fit: cover;
+				height: 240px;
+				width: 100%;
+			}
+
+			.nu-gallery-item:hover img {
+				transform: scale(1.06);
+			}
+
+			.nu-gallery-caption {
+				background: linear-gradient(to top, rgba(6, 78, 59, 0.88) 0%, rgba(6, 78, 59, 0) 100%);
+				opacity: 0;
+				transition: opacity 0.3s ease;
+			}
+
+			.nu-gallery-item:hover .nu-gallery-caption {
+				opacity: 1;
+			}
+
+			/* =============================================================
+			   DARK MODE SUPPORT (Mengikuti atribut data-bs-theme="dark")
+			   ============================================================= */
+			[data-bs-theme="dark"] body {
+				background-color: #0F172A !important;
+				color: #E2E8F0;
+			}
+
+			[data-bs-theme="dark"] .bg-white {
+				background-color: #0F172A !important;
+			}
+
+			[data-bs-theme="dark"] .bg-nu-alt {
+				background-color: #111C2E !important;
+			}
+
+			[data-bs-theme="dark"] .nu-navbar {
+				background-color: rgba(15, 23, 42, 0.94);
+				border-bottom-color: #1E293B;
+			}
+
+			[data-bs-theme="dark"] .nu-navbar.is-on-top {
+				box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+			}
+
+			[data-bs-theme="dark"] .nu-navbar .menu-link {
+				color: #CBD5E1;
+			}
+
+			[data-bs-theme="dark"] .nu-navbar .menu-link:hover,
+			[data-bs-theme="dark"] .nu-navbar .menu-link.active {
+				color: #34D399 !important;
+			}
+
+			[data-bs-theme="dark"] .card {
+				background-color: #1E293B !important;
+				border-color: #334155 !important;
+			}
+
+			[data-bs-theme="dark"] .card-body.bg-white {
+				background-color: #1E293B !important;
+			}
+
+			[data-bs-theme="dark"] .text-gray-900 {
+				color: #F8FAFC !important;
+			}
+
+			[data-bs-theme="dark"] .text-gray-800 {
+				color: #E2E8F0 !important;
+			}
+
+			[data-bs-theme="dark"] .text-gray-600 {
+				color: #94A3B8 !important;
+			}
+
+			[data-bs-theme="dark"] .bg-nu-light {
+				background-color: rgba(16, 185, 129, 0.16) !important;
+			}
+
+			[data-bs-theme="dark"] .bg-nu-gold-light {
+				background-color: rgba(245, 158, 11, 0.18) !important;
+			}
+
+			[data-bs-theme="dark"] .bg-nu-gold-light.text-dark {
+				color: #FDE68A !important;
+			}
+
+			[data-bs-theme="dark"] .text-nu-primary {
+				color: #34D399 !important;
+			}
+
+			[data-bs-theme="dark"] .btn-outline-nu {
+				border-color: #34D399;
+				color: #34D399;
+			}
+
+			[data-bs-theme="dark"] .btn-outline-nu:hover {
+				background-color: rgba(52, 211, 153, 0.15);
+				color: #6EE7B7;
+			}
+
+			[data-bs-theme="dark"] .nu-heading-anim {
+				background: linear-gradient(90deg, #6EE7B7 0%, #34D399 25%, #FDE68A 50%, #F59E0B 75%, #6EE7B7 100%);
+				background-size: 200% auto;
+				-webkit-background-clip: text;
+				background-clip: text;
+				-webkit-text-fill-color: transparent;
+			}
+
+			[data-bs-theme="dark"] .nu-card-bg-icon {
+				opacity: 0.09;
+			}
+
+			[data-bs-theme="dark"] .nu-card-hover:hover .nu-card-bg-icon {
+				opacity: 0.15;
+			}
+
+			/* Toggle icon visibility based on theme */
+			[data-bs-theme="light"] .theme-icon-sun {
+				display: none !important;
+			}
+
+			[data-bs-theme="dark"] .theme-icon-moon {
+				display: none !important;
+			}
+		</style>
+		<!--end::Custom Styles-->
+	</head>
+	<!--end::Head-->
+
+	<!--begin::Body-->
+	<body id="kt_body" data-bs-spy="scroll" data-bs-target="#kt_landing_menu" class="bg-white position-relative app-blank">
+		<!--begin::Theme mode setup (Simpan preferensi Light/Dark di localStorage)-->
+		<script>
+			(function () {
+				var savedTheme = localStorage.getItem("pac_sukun_theme") || "light";
+				document.documentElement.setAttribute("data-bs-theme", savedTheme);
+			})();
+		</script>
+		<!--end::Theme mode setup-->
+
+		<!--begin::Root-->
+		<div class="d-flex flex-column flex-root" id="kt_app_root">
+
+			<!-- =================================================================
+			     SECTION 1: NAVBAR (DINAMIS)
+			     - Tidak on-top saat di area Beranda, otomatis fixed on-top setelah melewati Beranda
+			     - Logo IPNU & IPPNU di kiri, menu di tengah, tombol CTA bercahaya di kanan
+			     ================================================================= -->
+			<header id="nu_navbar" class="nu-navbar py-3">
+				<!--begin::Container-->
+				<div class="container">
+					<!--begin::Wrapper-->
+					<div class="d-flex align-items-center justify-content-between">
+						<!--begin::Logo-->
+						<div class="d-flex align-items-center">
+							<!--begin::Mobile menu toggle-->
+							<button class="btn btn-icon btn-active-color-success me-2 d-flex d-lg-none" id="kt_landing_menu_toggle" aria-label="Buka menu navigasi">
+								<i class="ki-duotone ki-abstract-14 fs-2hx text-gray-800">
+									<span class="path1"></span>
+									<span class="path2"></span>
+								</i>
+							</button>
+							<!--end::Mobile menu toggle-->
+
+							<!-- LOGO PAC IPNU IPPNU SUKUN -->
+							<a href="#beranda" class="d-flex align-items-center text-decoration-none gap-2">
+								<img alt="Logo PAC IPNU IPPNU Sukun" src="assets/media/logos/logo_pac_suku.png" class="h-35px h-lg-40px object-fit-contain" />
+								<div class="d-flex flex-column lh-1 ms-1">
+									<span class="fw-bolder fs-6 text-gray-900">IPNU IPPNU</span>
+									<span class="fw-semibold fs-8 text-nu-primary">PAC Kec. Sukun</span>
+								</div>
+							</a>
+						</div>
+						<!--end::Logo-->
+
+						<!--begin::Menu wrapper (Drawer di Mobile, Horizontal di Desktop)-->
+						<div class="d-lg-block" id="kt_header_nav_wrapper">
+							<div class="d-lg-block p-5 p-lg-0 bg-white bg-lg-transparent"
+								data-kt-drawer="true"
+								data-kt-drawer-name="landing-menu"
+								data-kt-drawer-activate="{default: true, lg: false}"
+								data-kt-drawer-overlay="true"
+								data-kt-drawer-width="240px"
+								data-kt-drawer-direction="start"
+								data-kt-drawer-toggle="#kt_landing_menu_toggle"
+								data-kt-swapper="true"
+								data-kt-swapper-mode="prepend"
+								data-kt-swapper-parent="{default: '#kt_body', lg: '#kt_header_nav_wrapper'}">
+								<!--begin::Menu-->
+								<div class="menu menu-column flex-nowrap menu-rounded menu-lg-row menu-title-gray-700 nav nav-flush fs-6 fw-semibold" id="kt_landing_menu">
+									<div class="menu-item">
+										<a class="menu-link nav-link active py-3 px-4" href="#beranda" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Beranda</a>
+									</div>
+									<div class="menu-item">
+										<a class="menu-link nav-link py-3 px-4" href="#tentang" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Tentang</a>
+									</div>
+									<div class="menu-item">
+										<a class="menu-link nav-link py-3 px-4" href="#departemen" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Departemen</a>
+									</div>
+									<div class="menu-item">
+										<a class="menu-link nav-link py-3 px-4" href="#agenda" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Agenda</a>
+									</div>
+									<div class="menu-item">
+										<a class="menu-link nav-link py-3 px-4" href="#galeri" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Galeri</a>
+									</div>
+									<div class="menu-item">
+										<a class="menu-link nav-link py-3 px-4" href="#kontak" data-kt-scroll-toggle="true" data-kt-drawer-dismiss="true">Kontak</a>
+									</div>
+								</div>
+								<!--end::Menu-->
+							</div>
+						</div>
+						<!--end::Menu wrapper-->
+
+						<!--begin::Toolbar CTA & Theme Toggle-->
+						<div class="d-flex align-items-center gap-2 gap-lg-3 ms-2">
+							<!--begin::Dark Mode Toggle-->
+							<button type="button" id="nu_theme_toggle" class="btn btn-icon btn-light btn-active-light-success rounded-circle w-35px h-35px w-lg-40px h-lg-40px border border-gray-200" aria-label="Ganti mode terang atau gelap" title="Ganti Mode Terang / Gelap">
+								<i class="ki-duotone ki-moon fs-3 text-gray-700 theme-icon-moon">
+									<span class="path1"></span>
+									<span class="path2"></span>
+								</i>
+								<i class="ki-duotone ki-sun fs-3 text-warning theme-icon-sun">
+									<span class="path1"></span>
+									<span class="path2"></span>
+									<span class="path3"></span>
+									<span class="path4"></span>
+									<span class="path5"></span>
+									<span class="path6"></span>
+									<span class="path7"></span>
+									<span class="path8"></span>
+									<span class="path9"></span>
+									<span class="path10"></span>
+								</i>
+							</button>
+							<!--end::Dark Mode Toggle-->
+
+							<!-- GANTI LINK PENDAFTARAN: Arahkan href ke link WhatsApp / Google Form resmi -->
+							<a href="#agenda" class="btn-glow-orbit is-pill">
+								<span class="btn-glow-orbit-inner bg-nu-primary text-white fw-bold px-4 px-lg-6 py-2 py-lg-3 fs-7 fs-lg-6">
+									<i class="ki-duotone ki-whatsapp fs-4 text-white me-2">
+										<span class="path1"></span>
+										<span class="path2"></span>
+									</i>
+									Daftar Kaderisasi
+								</span>
+							</a>
+						</div>
+						<!--end::Toolbar CTA & Theme Toggle-->
+					</div>
+					<!--end::Wrapper-->
+				</div>
+				<!--end::Container-->
+			</header>
+			<div id="nu_navbar_spacer" style="height: 0;"></div>
+			<!--end::Navbar-->
+
+			<!-- =================================================================
+			     SECTION 2: HERO SECTION
+			     - Badge "Belajar, Berjuang, Bertakwa"
+			     - Headline utama "PAC IPNU IPPNU Kecamatan Sukun"
+			     - Sub-headline & 2 tombol CTA ("Info Kaderisasi" & "Tentang Kami")
+			     ================================================================= -->
+			<section id="beranda" class="py-12 py-lg-20 bg-white">
+				<div class="container">
+					<div class="row align-items-center g-10">
+						<!--begin::Kolom Kiri (Teks & CTA)-->
+						<div class="col-lg-7 text-center text-lg-start">
+							<!--begin::Badge-->
+							<div class="mb-5">
+								<span class="badge bg-nu-gold-light text-dark fw-bold fs-7 px-4 py-2 rounded-pill border border-warning border-opacity-50">
+									<i class="ki-duotone ki-star fs-6 text-nu-gold me-1">
+										<span class="path1"></span>
+										<span class="path2"></span>
+									</i>
+									Belajar, Berjuang, Bertakwa
+								</span>
+							</div>
+							<!--end::Badge-->
+
+							<!--begin::Headline-->
+							<h1 class="fw-bolder lh-sm fs-2x fs-md-3x fs-lg-3tx mb-6 nu-heading-anim">
+								PAC IPNU IPPNU
+								<span class="d-block d-sm-inline">Kecamatan Sukun</span>
+							</h1>
+							<!--end::Headline-->
+
+							<!--begin::Sub-headline-->
+							<!-- GANTI TEKS: Sesuaikan deskripsi singkat organisasi di sini -->
+							<p class="text-gray-600 fs-5 fs-lg-4 fw-normal lh-lg mb-9 mw-lg-550px mx-auto mx-lg-0">
+								Wadah kaderisasi pelajar Nahdlatul Ulama di Kecamatan Sukun, Kota Malang yang progresif, berkarakter Aswaja An-Nahdliyah, serta siap mencetak generasi muda yang kreatif dan berdaya saing.
+							</p>
+							<!--end::Sub-headline-->
+
+							<!--begin::Buttons-->
+							<div class="d-flex flex-column flex-sm-row justify-content-center justify-content-lg-start gap-3">
+								<!-- GANTI LINK: Arahkan ke section agenda atau link info kaderisasi -->
+								<a href="#agenda" class="btn-glow-orbit">
+									<span class="btn-glow-orbit-inner bg-nu-primary text-white fw-bold px-7 py-4 fs-6">
+										Info Kaderisasi
+										<i class="ki-duotone ki-arrow-right fs-4 ms-2 text-white">
+											<span class="path1"></span>
+											<span class="path2"></span>
+										</i>
+									</span>
+								</a>
+								<a href="#tentang" class="btn btn-outline-nu btn-lg fw-bold px-7 py-4 rounded-3">
+									Tentang Kami
+								</a>
+							</div>
+							<!--end::Buttons-->
+						</div>
+						<!--end::Kolom Kiri-->
+
+						<!--begin::Kolom Kanan (Visual Hero)-->
+						<div class="col-lg-5">
+							<div class="card border-0 shadow-lg rounded-4 overflow-hidden position-relative">
+								<!-- GAMBAR HERO: Kegiatan Pelajar NU PAC Sukun -->
+								<img src="assets/media/stock/900x600/hero-sukun.jpg" class="w-100 h-300px h-sm-350px object-fit-cover" alt="Kegiatan Pelajar NU PAC Sukun" />
+								<div class="card-body bg-white p-5 d-flex align-items-center justify-content-between">
+									<div>
+										<span class="badge bg-nu-light text-nu-primary fw-bold mb-1">Pelajar NU Sukun</span>
+										<div class="fw-bold text-gray-900 fs-6">Aktif di Sekolah, Pesantren &amp; Kelurahan</div>
+									</div>
+									<span class="symbol symbol-45px symbol-circle bg-nu-gold-light">
+										<i class="ki-duotone ki-award fs-2 text-nu-gold">
+											<span class="path1"></span>
+											<span class="path2"></span>
+											<span class="path3"></span>
+										</i>
+									</span>
+								</div>
+							</div>
+						</div>
+						<!--end::Kolom Kanan-->
+					</div>
+				</div>
+			</section>
+			<!--end::Hero Section-->
+
+			<!-- =================================================================
+			     SECTION 3: TENTANG KAMI & STATISTIK
+			     - Kiri: Deskripsi singkat & Visi Misi
+			     - Kanan: 4 Kartu Statistik (Ranting, Komisariat, Kader, Proker)
+			     ================================================================= -->
+			<section id="tentang" class="py-14 py-lg-20 bg-nu-alt">
+				<div class="container">
+					<div class="row align-items-center g-10">
+						<!--begin::Kolom Kiri (Deskripsi & Visi Misi)-->
+						<div class="col-lg-6">
+							<span class="badge bg-nu-light text-nu-primary fw-bold fs-7 px-3 py-2 mb-3">Tentang Kami</span>
+							<h2 class="fs-2x fs-lg-2hx fw-bolder mb-5 nu-heading-anim">
+								Mengenal Lebih Dekat Pelajar NU Kecamatan Sukun
+							</h2>
+							<!-- GANTI TEKS PROFIL: Sesuaikan sejarah/profil singkat PAC Sukun -->
+							<p class="text-gray-600 fs-5 lh-lg mb-7">
+								Pimpinan Anak Cabang (PAC) Ikatan Pelajar Nahdlatul Ulama (IPNU) dan Ikatan Pelajar Putri Nahdlatul Ulama (IPPNU) Kecamatan Sukun hadir sebagai rumah bersama bagi pelajar, santri, dan mahasiswa muda untuk bertumbuh dalam nilai keislaman, keindonesiaan, dan kepemimpinan.
+							</p>
+
+							<!--begin::Visi & Misi-->
+							<div class="card border border-gray-200 shadow-none rounded-3 mb-4">
+								<div class="card-body p-6">
+									<div class="d-flex align-items-start gap-4">
+										<div class="symbol symbol-45px flex-shrink-0">
+											<span class="symbol-label bg-nu-light">
+												<i class="ki-duotone ki-eye fs-2 text-nu-primary">
+													<span class="path1"></span>
+													<span class="path2"></span>
+													<span class="path3"></span>
+												</i>
+											</span>
+										</div>
+										<div>
+											<h3 class="fs-5 fw-bold text-gray-900 mb-1">Visi</h3>
+											<!-- GANTI VISI -->
+											<p class="text-gray-600 fs-6 mb-0">
+												Terwujudnya pelajar NU Kecamatan Sukun yang berakhlakul karimah, unggul dalam intelektualitas, dan adaptif terhadap perkembangan zaman.
+											</p>
+										</div>
+									</div>
+								</div>
+							</div>
+
+							<div class="card border border-gray-200 shadow-none rounded-3">
+								<div class="card-body p-6">
+									<div class="d-flex align-items-start gap-4">
+										<div class="symbol symbol-45px flex-shrink-0">
+											<span class="symbol-label bg-nu-gold-light">
+												<i class="ki-duotone ki-rocket fs-2 text-nu-gold">
+													<span class="path1"></span>
+													<span class="path2"></span>
+												</i>
+											</span>
+										</div>
+										<div>
+											<h3 class="fs-5 fw-bold text-gray-900 mb-2">Misi Utama</h3>
+											<!-- GANTI MISI -->
+											<ul class="text-gray-600 fs-6 ps-4 mb-0">
+												<li class="mb-1">Menguatkan kaderisasi berjenjang (MAKESTA &amp; LAKMUD) di seluruh ranting dan komisariat.</li>
+												<li class="mb-1">Mengembangkan minat bakat pelajar di bidang dakwah, seni budaya, olahraga, dan literasi digital.</li>
+												<li>Membangun kolaborasi aktif bersama lembaga pendidikan, pesantren, dan masyarakat Sukun.</li>
+											</ul>
+										</div>
+									</div>
+								</div>
+							</div>
+							<!--end::Visi & Misi-->
+						</div>
+						<!--end::Kolom Kiri-->
+
+						<!--begin::Kolom Kanan (4 Kartu Statistik)-->
+						<div class="col-lg-6">
+							<div class="row g-5">
+								<!--begin::Statistik 1 - Ranting-->
+								<div class="col-6">
+									<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+										<span class="nu-card-bg-icon" aria-hidden="true">
+											<i class="ki-duotone ki-geolocation text-nu-primary">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+										<div class="card-body p-6 p-lg-8 position-relative z-index-1">
+											<div class="symbol symbol-50px mb-5">
+												<span class="symbol-label bg-nu-light rounded-3">
+													<i class="ki-duotone ki-geolocation fs-2x text-nu-primary">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+												</span>
+											</div>
+											<!-- GANTI ANGKA STATISTIK -->
+											<div class="fs-2hx fw-bolder text-gray-900 lh-1 mb-2">11</div>
+											<div class="fs-6 fw-semibold text-gray-600">Pimpinan Ranting</div>
+											<div class="fs-8 text-muted mt-1">Tersebar di kelurahan se-Sukun</div>
+										</div>
+									</div>
+								</div>
+								<!--end::Statistik 1-->
+
+								<!--begin::Statistik 2 - Komisariat-->
+								<div class="col-6">
+									<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+										<span class="nu-card-bg-icon" aria-hidden="true">
+											<i class="ki-duotone ki-teacher text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+										<div class="card-body p-6 p-lg-8 position-relative z-index-1">
+											<div class="symbol symbol-50px mb-5">
+												<span class="symbol-label bg-nu-gold-light rounded-3">
+													<i class="ki-duotone ki-teacher fs-2x text-nu-gold">
+														<span class="path1"></span>
+														<span class="path2"></span>
+													</i>
+												</span>
+											</div>
+											<!-- GANTI ANGKA STATISTIK -->
+											<div class="fs-2hx fw-bolder text-gray-900 lh-1 mb-2">8+</div>
+											<div class="fs-6 fw-semibold text-gray-600">Komisariat Sekolah</div>
+											<div class="fs-8 text-muted mt-1">SMA/SMK/MA &amp; Pondok Pesantren</div>
+										</div>
+									</div>
+								</div>
+								<!--end::Statistik 2-->
+
+								<!--begin::Statistik 3 - Kader-->
+								<div class="col-6">
+									<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+										<span class="nu-card-bg-icon" aria-hidden="true">
+											<i class="ki-duotone ki-people text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+												<span class="path3"></span>
+												<span class="path4"></span>
+												<span class="path5"></span>
+											</i>
+										</span>
+										<div class="card-body p-6 p-lg-8 position-relative z-index-1">
+											<div class="symbol symbol-50px mb-5">
+												<span class="symbol-label bg-nu-gold-light rounded-3">
+													<i class="ki-duotone ki-people fs-2x text-nu-gold">
+														<span class="path1"></span>
+														<span class="path2"></span>
+														<span class="path3"></span>
+														<span class="path4"></span>
+														<span class="path5"></span>
+													</i>
+												</span>
+											</div>
+											<!-- GANTI ANGKA STATISTIK -->
+											<div class="fs-2hx fw-bolder text-gray-900 lh-1 mb-2">500+</div>
+											<div class="fs-6 fw-semibold text-gray-600">Kader Aktif</div>
+											<div class="fs-8 text-muted mt-1">Rekan &amp; Rekanita Sukun</div>
+										</div>
+									</div>
+								</div>
+								<!--end::Statistik 3-->
+
+								<!--begin::Statistik 4 - Program Kerja-->
+								<div class="col-6">
+									<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+										<span class="nu-card-bg-icon" aria-hidden="true">
+											<i class="ki-duotone ki-calendar-tick text-nu-primary">
+												<span class="path1"></span>
+												<span class="path2"></span>
+												<span class="path3"></span>
+												<span class="path4"></span>
+												<span class="path5"></span>
+												<span class="path6"></span>
+											</i>
+										</span>
+										<div class="card-body p-6 p-lg-8 position-relative z-index-1">
+											<div class="symbol symbol-50px mb-5">
+												<span class="symbol-label bg-nu-light rounded-3">
+													<i class="ki-duotone ki-calendar-tick fs-2x text-nu-primary">
+														<span class="path1"></span>
+														<span class="path2"></span>
+														<span class="path3"></span>
+														<span class="path4"></span>
+														<span class="path5"></span>
+														<span class="path6"></span>
+													</i>
+												</span>
+											</div>
+											<!-- GANTI ANGKA STATISTIK -->
+											<div class="fs-2hx fw-bolder text-gray-900 lh-1 mb-2">24+</div>
+											<div class="fs-6 fw-semibold text-gray-600">Program Kerja</div>
+											<div class="fs-8 text-muted mt-1">Agenda tahunan &amp; rutin</div>
+										</div>
+									</div>
+								</div>
+								<!--end::Statistik 4-->
+							</div>
+						</div>
+						<!--end::Kolom Kanan-->
+					</div>
+				</div>
+			</section>
+			<!--end::Tentang Kami & Statistik-->
+
+			<!-- =================================================================
+			     SECTION 4: DEPARTEMEN / PROGRAM UNGGULAN
+			     - Grid 3 kolom menggunakan Metronic Card
+			     - Menampilkan 5 Departemen lengkap dengan ikon placeholder
+			     ================================================================= -->
+			<section id="departemen" class="py-14 py-lg-20 bg-white">
+				<div class="container">
+					<!--begin::Heading-->
+					<div class="text-center mb-12">
+						<span class="badge bg-nu-light text-nu-primary fw-bold fs-7 px-3 py-2 mb-3">Struktur Gerak</span>
+						<h2 class="fs-2x fs-lg-2hx fw-bolder mb-4 nu-heading-anim">Departemen &amp; Program Unggulan</h2>
+						<p class="text-gray-600 fs-5 mw-600px mx-auto mb-0">
+							Lima pilar departemen yang menjadi motor penggerak kegiatan pelajar IPNU IPPNU di Kecamatan Sukun.
+						</p>
+					</div>
+					<!--end::Heading-->
+
+					<!--begin::Grid 3 Kolom-->
+					<div class="row g-6 g-lg-8 justify-content-center">
+						<!--begin::Departemen 1: Kaderisasi-->
+						<div class="col-12 col-md-6 col-lg-4">
+							<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+								<span class="nu-card-bg-icon" aria-hidden="true">
+									<i class="ki-duotone ki-profile-user text-nu-primary">
+										<span class="path1"></span>
+										<span class="path2"></span>
+										<span class="path3"></span>
+										<span class="path4"></span>
+									</i>
+								</span>
+								<div class="card-body p-8 position-relative z-index-1">
+									<div class="symbol symbol-60px mb-6">
+										<span class="symbol-label bg-nu-light rounded-3">
+											<!-- GANTI IKON: Bisa diganti <img> ikon custom dari assets/media/icons/... -->
+											<i class="ki-duotone ki-profile-user fs-2tx text-nu-primary">
+												<span class="path1"></span>
+												<span class="path2"></span>
+												<span class="path3"></span>
+												<span class="path4"></span>
+											</i>
+										</span>
+									</div>
+									<h3 class="fs-4 fw-bold text-gray-900 mb-3">Departemen Kaderisasi</h3>
+									<p class="text-gray-600 fs-6 lh-base mb-4">
+										Mengawal proses rekrutmen dan pembinaan kader berjenjang melalui MAKESTA, LAKMUD, serta pendampingan pasca-diklat.
+									</p>
+									<span class="badge bg-nu-gold-light text-dark fw-semibold px-3 py-2">MAKESTA &bull; LAKMUD &bull; Follow Up</span>
+								</div>
+							</div>
+						</div>
+						<!--end::Departemen 1-->
+
+						<!--begin::Departemen 2: Organisasi-->
+						<div class="col-12 col-md-6 col-lg-4">
+							<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+								<span class="nu-card-bg-icon" aria-hidden="true">
+									<i class="ki-duotone ki-element-11 text-nu-gold">
+										<span class="path1"></span>
+										<span class="path2"></span>
+										<span class="path3"></span>
+										<span class="path4"></span>
+									</i>
+								</span>
+								<div class="card-body p-8 position-relative z-index-1">
+									<div class="symbol symbol-60px mb-6">
+										<span class="symbol-label bg-nu-gold-light rounded-3">
+											<i class="ki-duotone ki-element-11 fs-2tx text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+												<span class="path3"></span>
+												<span class="path4"></span>
+											</i>
+										</span>
+									</div>
+									<h3 class="fs-4 fw-bold text-gray-900 mb-3">Departemen Organisasi</h3>
+									<p class="text-gray-600 fs-6 lh-base mb-4">
+										Menjaga tertib administrasi, akreditasi ranting &amp; komisariat, turba (turun ke bawah), serta penguatan tata kelola organisasi.
+									</p>
+									<span class="badge bg-nu-light text-nu-primary fw-semibold px-3 py-2">Turba &bull; Akreditasi &bull; Upgrading</span>
+								</div>
+							</div>
+						</div>
+						<!--end::Departemen 2-->
+
+						<!--begin::Departemen 3: Dakwah-->
+						<div class="col-12 col-md-6 col-lg-4">
+							<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+								<span class="nu-card-bg-icon" aria-hidden="true">
+									<i class="ki-duotone ki-book-open text-nu-primary">
+										<span class="path1"></span>
+										<span class="path2"></span>
+										<span class="path3"></span>
+										<span class="path4"></span>
+									</i>
+								</span>
+								<div class="card-body p-8 position-relative z-index-1">
+									<div class="symbol symbol-60px mb-6">
+										<span class="symbol-label bg-nu-light rounded-3">
+											<i class="ki-duotone ki-book-open fs-2tx text-nu-primary">
+												<span class="path1"></span>
+												<span class="path2"></span>
+												<span class="path3"></span>
+												<span class="path4"></span>
+											</i>
+										</span>
+									</div>
+									<h3 class="fs-4 fw-bold text-gray-900 mb-3">Departemen Dakwah</h3>
+									<p class="text-gray-600 fs-6 lh-base mb-4">
+										Menghidupkan tradisi amaliyah Aswaja di kalangan pelajar lewat rutinan dibaan, kajian kitab, dan Safari Ramadhan.
+									</p>
+									<span class="badge bg-nu-gold-light text-dark fw-semibold px-3 py-2">Rutinan &bull; Kajian Aswaja &bull; Sosial</span>
+								</div>
+							</div>
+						</div>
+						<!--end::Departemen 3-->
+
+						<!--begin::Departemen 4: Seni Budaya & Olahraga-->
+						<div class="col-12 col-md-6 col-lg-4">
+							<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+								<span class="nu-card-bg-icon" aria-hidden="true">
+									<i class="ki-duotone ki-cup text-nu-gold">
+										<span class="path1"></span>
+										<span class="path2"></span>
+									</i>
+								</span>
+								<div class="card-body p-8 position-relative z-index-1">
+									<div class="symbol symbol-60px mb-6">
+										<span class="symbol-label bg-nu-gold-light rounded-3">
+											<i class="ki-duotone ki-cup fs-2tx text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+									</div>
+									<h3 class="fs-4 fw-bold text-gray-900 mb-3">Departemen Seni Budaya &amp; Olahraga</h3>
+									<p class="text-gray-600 fs-6 lh-base mb-4">
+										Menyalurkan energi positif Gen-Z melalui turnamen futsal, e-sport, hadrah al-banjari, serta festival kreativitas pelajar.
+									</p>
+									<span class="badge bg-nu-light text-nu-primary fw-semibold px-3 py-2">Porseni &bull; Banjari &bull; Fun Match</span>
+								</div>
+							</div>
+						</div>
+						<!--end::Departemen 4-->
+
+						<!--begin::Departemen 5: Media & Pers-->
+						<div class="col-12 col-md-6 col-lg-4">
+							<div class="card nu-card-hover border border-gray-200 shadow-sm rounded-4 h-100 position-relative overflow-hidden">
+								<span class="nu-card-bg-icon" aria-hidden="true">
+									<i class="ki-duotone ki-instagram text-nu-primary">
+										<span class="path1"></span>
+										<span class="path2"></span>
+									</i>
+								</span>
+								<div class="card-body p-8 position-relative z-index-1">
+									<div class="symbol symbol-60px mb-6">
+										<span class="symbol-label bg-nu-light rounded-3">
+											<i class="ki-duotone ki-instagram fs-2tx text-nu-primary">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+									</div>
+									<h3 class="fs-4 fw-bold text-gray-900 mb-3">Departemen Media &amp; Pers</h3>
+									<p class="text-gray-600 fs-6 lh-base mb-4">
+										Pusat informasi digital, dokumentasi visual, desain kreatif, dan pengelolaan jurnalistik pelajar di media sosial resmi PAC Sukun.
+									</p>
+									<span class="badge bg-nu-gold-light text-dark fw-semibold px-3 py-2">Konten Kreatif &bull; Pers &bull; Podcast</span>
+								</div>
+							</div>
+						</div>
+						<!--end::Departemen 5-->
+					</div>
+					<!--end::Grid 3 Kolom-->
+				</div>
+			</section>
+			<!--end::Departemen / Program Unggulan-->
+
+			<!-- =================================================================
+			     SECTION 5: BANNER AGENDA TERDEKAT
+			     - Box highlight berlatar hijau tua (#047857)
+			     - Teks ajakan mengikuti kegiatan terdekat & tombol pendaftaran
+			     ================================================================= -->
+			<section id="agenda" class="py-10 py-lg-14 bg-white">
+				<div class="container">
+					<div class="nu-agenda-banner rounded-4 p-8 p-lg-14 shadow-lg position-relative overflow-hidden">
+						<div class="row align-items-center g-6 position-relative z-index-1">
+							<!--begin::Konten Kiri-->
+							<div class="col-lg-8 text-center text-lg-start">
+								<span class="badge bg-nu-gold-light text-dark fw-bold fs-7 px-3 py-2 mb-4 rounded-pill">
+									Agenda Terdekat
+								</span>
+								<!-- GANTI JUDUL AGENDA -->
+								<h2 class="fw-bolder fs-2x fs-lg-2hx mb-3 nu-heading-anim-light">
+									Pendaftaran Kaderisasi / LAKMUD Sukun
+								</h2>
+								<!-- GANTI DESKRIPSI & JADWAL AGENDA -->
+								<p class="text-white text-opacity-75 fs-5 mb-5 mw-650px mx-auto mx-lg-0">
+									Saatnya naik level bersama Pelajar NU Sukun! Daftarkan dirimu pada Latihan Kader Muda (LAKMUD) PAC IPNU IPPNU Kecamatan Sukun untuk memperdalam kepemimpinan dan keorganisasian.
+								</p>
+								<div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-5 text-white fs-6 fw-semibold">
+									<span>
+										<i class="ki-duotone ki-calendar fs-4 text-nu-gold me-1">
+											<span class="path1"></span>
+											<span class="path2"></span>
+										</i>
+										<!-- GANTI TANGGAL -->
+										Segera Hadir &bull; Periode 2026/2027
+									</span>
+									<span>
+										<i class="ki-duotone ki-map fs-4 text-nu-gold me-1">
+											<span class="path1"></span>
+											<span class="path2"></span>
+											<span class="path3"></span>
+										</i>
+										<!-- GANTI LOKASI -->
+										Kecamatan Sukun, Kota Malang
+									</span>
+								</div>
+							</div>
+							<!--end::Konten Kiri-->
+
+							<!--begin::Tombol Kanan-->
+							<div class="col-lg-4 text-center text-lg-end">
+								<!-- GANTI LINK PENDAFTARAN: Masukkan URL Google Form / link pendaftaran -->
+								<a href="https://forms.gle/contoh-link-pendaftaran" target="_blank" rel="noopener noreferrer" class="btn-glow-orbit">
+									<span class="btn-glow-orbit-inner bg-warning text-gray-900 fw-bolder px-8 py-4 fs-6">
+										Daftar Sekarang
+										<i class="ki-duotone ki-arrow-up-right fs-4 ms-1 text-gray-900">
+											<span class="path1"></span>
+											<span class="path2"></span>
+										</i>
+									</span>
+								</a>
+							</div>
+							<!--end::Tombol Kanan-->
+						</div>
+					</div>
+				</div>
+			</section>
+			<!--end::Banner Agenda Terdekat-->
+
+			<!-- =================================================================
+			     SECTION 6: GALERI KEGIATAN
+			     - Grid 3x2 (6 foto dokumentasi) dengan efek hover halus
+			     - Mendukung klik zoom (fslightbox) bawaan Metronic
+			     ================================================================= -->
+			<section id="galeri" class="py-14 py-lg-20 bg-nu-alt">
+				<div class="container">
+					<!--begin::Heading-->
+					<div class="text-center mb-12">
+						<span class="badge bg-nu-light text-nu-primary fw-bold fs-7 px-3 py-2 mb-3">Dokumentasi</span>
+						<h2 class="fs-2x fs-lg-2hx fw-bolder mb-4 nu-heading-anim">Galeri Kegiatan</h2>
+						<p class="text-gray-600 fs-5 mw-600px mx-auto mb-0">
+							Jejak kolaborasi, pengabdian, dan keseruan rekan-rekanita PAC IPNU IPPNU Kecamatan Sukun.
+						</p>
+					</div>
+					<!--end::Heading-->
+
+					<!--begin::Grid 3x2-->
+					<div class="row g-6">
+						<!--begin::Foto 1-->
+						<div class="col-12 col-sm-6 col-lg-4">
+							<!-- GANTI GAMBAR & CAPTION 1 -->
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/kegiatan-makesta.jpg">
+								<img src="assets/media/stock/600x400/kegiatan-makesta.jpg" alt="MAKESTA Raya Kecamatan Sukun" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<div class="fw-bold fs-5">MAKESTA Raya Sukun</div>
+									<div class="fs-7 text-white text-opacity-75">Kaderisasi Awal Pelajar NU</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 1-->
+
+						<!--begin::Foto 2-->
+						<div class="col-12 col-sm-6 col-lg-4">
+							<!-- GANTI GAMBAR & CAPTION 2 -->
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/img-2.jpg">
+								<img src="assets/media/stock/600x400/img-2.jpg" alt="Pelantikan & Raker PAC Sukun" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<div class="fw-bold fs-5">Pelantikan &amp; Raker</div>
+									<div class="fs-7 text-white text-opacity-75">Sinergi Program Kerja</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 2-->
+
+						<!--begin::Foto 3-->
+						<div class="col-12 col-sm-6 col-lg-4">
+							<!-- GANTI GAMBAR & CAPTION 3 -->
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/img-3.jpg">
+								<img src="assets/media/stock/600x400/img-3.jpg" alt="Rutinan & Kajian Aswaja" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<div class="fw-bold fs-5">Rutinan &amp; Kajian Aswaja</div>
+									<div class="fs-7 text-white text-opacity-75">Departemen Dakwah</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 3-->
+
+						<!--begin::Foto 4-->
+						<div class="col-12 col-sm-6 col-lg-4">
+							<!-- GANTI GAMBAR & CAPTION 4 -->
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/kegiatan-turba.jpg">
+								<img src="assets/media/stock/600x400/kegiatan-turba.jpg" alt="Turba Pimpinan Ranting" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<div class="fw-bold fs-5">Turba Ranting &amp; Komisariat</div>
+									<div class="fs-7 text-white text-opacity-75">Penguatan Organisasi</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 4-->
+
+						<!--begin::Foto 5-->
+						<div class="col-12 col-sm-6 col-lg-4">
+							<!-- GANTI GAMBAR & CAPTION 5 -->
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/kegiatan-porseni.jpg">
+								<img src="assets/media/stock/600x400/kegiatan-porseni.jpg" alt="Pekan Olahraga & Seni Pelajar" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<div class="fw-bold fs-5">PORSENI Pelajar Sukun</div>
+									<div class="fs-7 text-white text-opacity-75">Seni Budaya &amp; Olahraga</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 5-->
+
+						<!--begin::Foto 6-->
+						<div class="col-12 col-sm-6 col-lg-4">
+							<!-- GANTI GAMBAR & CAPTION 6 -->
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/img-6.jpg">
+								<img src="assets/media/stock/600x400/img-6.jpg" alt="Pelatihan Media & Jurnalistik" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<div class="fw-bold fs-5">Kelas Media &amp; Kreatif</div>
+									<div class="fs-7 text-white text-opacity-75">Departemen Media &amp; Pers</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 6-->
+					</div>
+					<!--end::Grid 3x2-->
+				</div>
+			</section>
+			<!--end::Galeri Kegiatan-->
+
+			<!-- =================================================================
+			     SECTION 7: FOOTER
+			     - Logo, deskripsi singkat, alamat sekretariat di Kecamatan Sukun
+			     - Link media sosial (Instagram, YouTube, TikTok)
+			     - Tombol WhatsApp Humas & Copyright
+			     ================================================================= -->
+			<footer id="kontak" class="bg-gray-900 text-white pt-14 pb-8">
+				<div class="container">
+					<div class="row g-10 pb-10 border-bottom border-gray-800">
+						<!--begin::Kolom 1: Logo & Deskripsi-->
+						<div class="col-lg-5">
+							<!-- LOGO FOOTER PAC IPNU IPPNU SUKUN -->
+							<a href="#beranda" class="d-inline-flex align-items-center text-decoration-none gap-2 mb-5">
+								<img alt="Logo PAC IPNU IPPNU Sukun" src="assets/media/logos/logo_pac_suku.png" class="h-40px object-fit-contain" />
+								<span class="fw-bolder fs-4 text-white ms-1">PAC IPNU IPPNU Sukun</span>
+							</a>
+							<p class="text-gray-400 fs-6 lh-lg mb-6 mw-400px">
+								Organisasi keterpelajaran di bawah naungan Nahdlatul Ulama Kecamatan Sukun, Kota Malang. Bersama mewujudkan pelajar yang berilmu, beramal, dan bertakwa.
+							</p>
+
+							<!--begin::Tombol WhatsApp Humas-->
+							<!-- GANTI NOMOR WHATSAPP: Ubah 6281234567890 menjadi nomor Humas resmi -->
+							<a href="https://wa.me/6281234567890?text=Assalamualaikum%20Rekan/Rekanita%20Humas%20PAC%20IPNU%20IPPNU%20Sukun" target="_blank" rel="noopener noreferrer" class="btn btn-nu-primary fw-bold px-6 py-3 rounded-3">
+								<i class="ki-duotone ki-whatsapp fs-3 text-white me-2">
+									<span class="path1"></span>
+									<span class="path2"></span>
+								</i>
+								Hubungi WhatsApp Humas
+							</a>
+							<!--end::Tombol WhatsApp Humas-->
+						</div>
+						<!--end::Kolom 1-->
+
+						<!--begin::Kolom 2: Alamat Sekretariat-->
+						<div class="col-md-6 col-lg-4">
+							<h4 class="text-white fw-bold fs-5 mb-5">Sekretariat Bersama</h4>
+							<div class="d-flex align-items-start gap-3 mb-4">
+								<i class="ki-duotone ki-geolocation fs-2 text-nu-gold mt-1">
+									<span class="path1"></span>
+									<span class="path2"></span>
+								</i>
+								<!-- GANTI ALAMAT SEKRETARIAT -->
+								<div class="text-gray-400 fs-6 lh-base">
+									Gedung MWC NU Kecamatan Sukun<br />
+									Jl. S. Supriadi, Kec. Sukun, Kota Malang,<br />
+									Jawa Timur 65147
+								</div>
+							</div>
+							<div class="d-flex align-items-center gap-3">
+								<i class="ki-duotone ki-sms fs-2 text-nu-gold">
+									<span class="path1"></span>
+									<span class="path2"></span>
+								</i>
+								<!-- GANTI EMAIL -->
+								<a href="mailto:pacipnuippnusukun@gmail.com" class="text-gray-400 text-hover-white fs-6">
+									pacipnuippnusukun@gmail.com
+								</a>
+							</div>
+						</div>
+						<!--end::Kolom 2-->
+
+						<!--begin::Kolom 3: Media Sosial-->
+						<div class="col-md-6 col-lg-3">
+							<h4 class="text-white fw-bold fs-5 mb-5">Ikuti Kami</h4>
+							<div class="d-flex flex-column gap-3">
+								<!-- GANTI LINK INSTAGRAM -->
+								<a href="https://instagram.com/pacipnuippnusukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
+									<span class="symbol symbol-35px me-3">
+										<span class="symbol-label bg-gray-800 rounded-2">
+											<i class="ki-duotone ki-instagram fs-3 text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+									</span>
+									Instagram (@pacipnuippnusukun)
+								</a>
+
+								<!-- GANTI LINK YOUTUBE -->
+								<a href="https://youtube.com/@pacipnuippnusukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
+									<span class="symbol symbol-35px me-3">
+										<span class="symbol-label bg-gray-800 rounded-2">
+											<i class="ki-duotone ki-youtube fs-3 text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+									</span>
+									YouTube Channel
+								</a>
+
+								<!-- GANTI LINK TIKTOK -->
+								<a href="https://tiktok.com/@pacipnuippnusukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
+									<span class="symbol symbol-35px me-3">
+										<span class="symbol-label bg-gray-800 rounded-2">
+											<i class="ki-duotone ki-music fs-3 text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+											</i>
+										</span>
+									</span>
+									TikTok (@pacipnuippnusukun)
+								</a>
+							</div>
+						</div>
+						<!--end::Kolom 3-->
+					</div>
+
+					<!--begin::Copyright-->
+					<div class="d-flex flex-column flex-md-row align-items-center justify-content-between pt-8 gap-3">
+						<div class="text-gray-500 fs-7 text-center text-md-start">
+							&copy; 2026 PAC IPNU IPPNU Kecamatan Sukun. Belajar, Berjuang, Bertakwa.
+						</div>
+						<div class="d-flex gap-5 fs-7 fw-semibold">
+							<a href="#beranda" class="text-gray-500 text-hover-white">Beranda</a>
+							<a href="#tentang" class="text-gray-500 text-hover-white">Tentang</a>
+							<a href="#departemen" class="text-gray-500 text-hover-white">Departemen</a>
+							<a href="#galeri" class="text-gray-500 text-hover-white">Galeri</a>
+						</div>
+					</div>
+					<!--end::Copyright-->
+				</div>
+			</footer>
+			<!--end::Footer-->
+
+			<!--begin::Scrolltop-->
+			<div id="kt_scrolltop" class="scrolltop bg-nu-primary" data-kt-scrolltop="true">
+				<i class="ki-duotone ki-arrow-up text-white">
+					<span class="path1"></span>
+					<span class="path2"></span>
+				</i>
+			</div>
+			<!--end::Scrolltop-->
+		</div>
+		<!--end::Root-->
+
+		<!--begin::Javascript (Bawaan Metronic)-->
+		<script>var hostUrl = "assets/";</script>
+		<!--begin::Global Javascript Bundle(mandatory for all pages)-->
+		<script src="assets/plugins/global/plugins.bundle.js"></script>
+		<script src="assets/js/scripts.bundle.js"></script>
+		<!--end::Global Javascript Bundle-->
+		<!--begin::Vendors Javascript (Lightbox untuk Galeri)-->
+		<script src="assets/plugins/custom/fslightbox/fslightbox.bundle.js"></script>
+		<!--end::Vendors Javascript-->
+
+		<!--begin::Navbar Scroll Behavior (On-top hanya setelah melewati Beranda)-->
+		<script>
+			document.addEventListener("DOMContentLoaded", function () {
+				var navbar = document.getElementById("nu_navbar");
+				var spacer = document.getElementById("nu_navbar_spacer");
+				var hero = document.getElementById("beranda");
+
+				if (!navbar || !spacer || !hero) return;
+
+				function updateNavbarState() {
+					var heroBottom = hero.offsetTop + hero.offsetHeight;
+					if (window.scrollY >= heroBottom) {
+						if (!navbar.classList.contains("is-on-top")) {
+							spacer.style.height = navbar.offsetHeight + "px";
+							navbar.classList.add("is-on-top");
+						}
+					} else {
+						if (navbar.classList.contains("is-on-top")) {
+							navbar.classList.remove("is-on-top");
+							spacer.style.height = "0px";
+						}
+					}
+				}
+
+				window.addEventListener("scroll", updateNavbarState, { passive: true });
+				window.addEventListener("resize", function () {
+					if (navbar.classList.contains("is-on-top")) {
+						spacer.style.height = navbar.offsetHeight + "px";
+					}
+				});
+				updateNavbarState();
+
+				// Dark Mode Toggle Handler
+				var themeBtn = document.getElementById("nu_theme_toggle");
+				if (themeBtn) {
+					themeBtn.addEventListener("click", function () {
+						var current = document.documentElement.getAttribute("data-bs-theme") || "light";
+						var next = current === "dark" ? "light" : "dark";
+						document.documentElement.setAttribute("data-bs-theme", next);
+						localStorage.setItem("pac_sukun_theme", next);
+					});
+				}
+			});
+		</script>
+		<!--end::Navbar Scroll Behavior-->
+		<!--end::Javascript-->
+	</body>
+	<!--end::Body-->
+</html>
