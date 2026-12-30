@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" data-bs-theme="light">
 	<!--begin::Head-->
 	<head>
 		<meta charset="utf-8" />
@@ -276,17 +276,185 @@
 				background: linear-gradient(135deg, #064E3B 0%, #047857 60%, #059669 100%);
 			}
 
-			/* Efek hover halus pada Galeri Kegiatan */
+			/* Hero Visual Showcase (IPNU & IPPNU Pelantikan Pengurus) */
+			.nu-hero-glow-wrap {
+				position: relative;
+			}
+
+			.nu-hero-glow-wrap::before {
+				content: "";
+				position: absolute;
+				inset: -14px;
+				border-radius: 1.5rem;
+				background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.24), transparent 55%),
+					radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.22), transparent 55%);
+				filter: blur(18px);
+				z-index: 0;
+				pointer-events: none;
+			}
+
+			.nu-hero-card {
+				position: relative;
+				z-index: 1;
+				border: 1px solid rgba(4, 120, 87, 0.14) !important;
+			}
+
+			.nu-hero-stage {
+				position: relative;
+				width: 100%;
+				aspect-ratio: 16 / 10;
+				overflow: hidden;
+				background-color: #064E3B;
+			}
+
+			.nu-hero-slide {
+				position: absolute;
+				inset: 0;
+				opacity: 0;
+				visibility: hidden;
+				transition: opacity 0.8s ease, visibility 0.8s ease;
+				z-index: 1;
+			}
+
+			.nu-hero-slide.is-active {
+				opacity: 1;
+				visibility: visible;
+				z-index: 2;
+			}
+
+			.nu-hero-slide img {
+				width: 100%;
+				height: 100%;
+				object-fit: cover;
+				object-position: center 42%;
+				transform: scale(1.06);
+				transition: transform 5.5s ease-out;
+				display: block;
+			}
+
+			.nu-hero-slide.is-active img {
+				transform: scale(1);
+			}
+
+			.nu-hero-overlay {
+				position: absolute;
+				inset: auto 0 0 0;
+				padding: 2.75rem 1.25rem 1.15rem;
+				background: linear-gradient(to top, rgba(2, 44, 34, 0.92) 0%, rgba(6, 78, 59, 0.45) 55%, rgba(6, 78, 59, 0) 100%);
+				z-index: 3;
+				pointer-events: none;
+			}
+
+			.nu-hero-topbar {
+				position: absolute;
+				top: 0.9rem;
+				left: 0.9rem;
+				right: 0.9rem;
+				display: flex;
+				align-items: center;
+				justify-content: space-between;
+				gap: 0.5rem;
+				z-index: 4;
+			}
+
+			.nu-hero-pill-badge {
+				display: inline-flex;
+				align-items: center;
+				gap: 0.45rem;
+				padding: 0.35rem 0.75rem;
+				border-radius: 999px;
+				background: rgba(2, 44, 34, 0.68);
+				backdrop-filter: blur(8px);
+				border: 1px solid rgba(255, 255, 255, 0.2);
+				color: #FFFFFF;
+				font-size: 0.75rem;
+				font-weight: 700;
+			}
+
+			.nu-hero-dot {
+				width: 8px;
+				height: 8px;
+				border-radius: 50%;
+				background-color: #34D399;
+				box-shadow: 0 0 0 3px rgba(52, 211, 153, 0.28);
+			}
+
+			.nu-hero-switcher {
+				display: inline-flex;
+				padding: 3px;
+				border-radius: 999px;
+				background: rgba(2, 44, 34, 0.72);
+				backdrop-filter: blur(8px);
+				border: 1px solid rgba(255, 255, 255, 0.2);
+			}
+
+			.nu-hero-switch-btn {
+				border: 0;
+				background: transparent;
+				color: rgba(255, 255, 255, 0.85);
+				font-size: 0.72rem;
+				font-weight: 700;
+				letter-spacing: 0.03em;
+				padding: 0.3rem 0.75rem;
+				border-radius: 999px;
+				cursor: pointer;
+				transition: all 0.25s ease;
+			}
+
+			.nu-hero-switch-btn:hover {
+				color: #FFFFFF;
+			}
+
+			.nu-hero-switch-btn.is-active {
+				background: linear-gradient(135deg, #059669, #F59E0B);
+				color: #FFFFFF;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+			}
+
+			.nu-hero-progress {
+				position: absolute;
+				left: 0;
+				right: 0;
+				bottom: 0;
+				height: 3px;
+				background: rgba(255, 255, 255, 0.18);
+				z-index: 5;
+				overflow: hidden;
+			}
+
+			.nu-hero-progress-bar {
+				height: 100%;
+				width: 0%;
+				background: linear-gradient(90deg, #34D399, #F59E0B);
+			}
+
+			.nu-hero-progress-bar.is-running {
+				animation: nuHeroProgress 4.8s linear forwards;
+			}
+
+			.nu-hero-stage:hover .nu-hero-progress-bar.is-running {
+				animation-play-state: paused;
+			}
+
+			@keyframes nuHeroProgress {
+				from { width: 0%; }
+				to { width: 100%; }
+			}
+
+			/* Efek hover halus & rasio seragam pada Galeri Kegiatan */
 			.nu-gallery-item {
 				overflow: hidden;
 				border-radius: 0.75rem;
+				background-color: #E2E8F0;
 			}
 
 			.nu-gallery-item img {
-				transition: transform 0.4s ease;
-				object-fit: cover;
-				height: 240px;
+				display: block;
 				width: 100%;
+				aspect-ratio: 4 / 3;
+				object-fit: cover;
+				object-position: center;
+				transition: transform 0.4s ease;
 			}
 
 			.nu-gallery-item:hover img {
@@ -294,13 +462,47 @@
 			}
 
 			.nu-gallery-caption {
-				background: linear-gradient(to top, rgba(6, 78, 59, 0.88) 0%, rgba(6, 78, 59, 0) 100%);
-				opacity: 0;
-				transition: opacity 0.3s ease;
+				background: linear-gradient(to top, rgba(6, 78, 59, 0.94) 0%, rgba(6, 78, 59, 0.52) 55%, rgba(6, 78, 59, 0) 100%);
+				transition: background 0.3s ease;
 			}
 
 			.nu-gallery-item:hover .nu-gallery-caption {
-				opacity: 1;
+				background: linear-gradient(to top, rgba(4, 120, 87, 0.96) 0%, rgba(6, 78, 59, 0.65) 60%, rgba(6, 78, 59, 0) 100%);
+			}
+
+			.nu-gallery-filter-btn {
+				border: 1.5px solid #CBD5E1;
+				background-color: #FFFFFF;
+				color: #475569;
+				transition: all 0.25s ease;
+			}
+
+			.nu-gallery-filter-btn:hover {
+				border-color: var(--nu-primary);
+				color: var(--nu-primary);
+				background-color: var(--nu-primary-light);
+			}
+
+			.nu-gallery-filter-btn.active {
+				background-color: var(--nu-primary);
+				border-color: var(--nu-primary);
+				color: #FFFFFF;
+				box-shadow: 0 4px 12px rgba(4, 120, 87, 0.25);
+			}
+
+			.nu-gallery-col.is-revealing {
+				animation: nuGalleryFadeIn 0.35s ease both;
+			}
+
+			@keyframes nuGalleryFadeIn {
+				from {
+					opacity: 0;
+					transform: translateY(10px);
+				}
+				to {
+					opacity: 1;
+					transform: translateY(0);
+				}
 			}
 
 			/* =============================================================
@@ -400,6 +602,77 @@
 				opacity: 0.15;
 			}
 
+			[data-bs-theme="dark"] .nu-gallery-item {
+				background-color: #1E293B;
+			}
+
+			[data-bs-theme="dark"] .nu-hero-card {
+				border-color: rgba(52, 211, 153, 0.22) !important;
+			}
+
+			[data-bs-theme="dark"] .nu-hero-glow-wrap::before {
+				background: radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.3), transparent 55%),
+					radial-gradient(circle at 85% 80%, rgba(245, 158, 11, 0.24), transparent 55%);
+			}
+
+			[data-bs-theme="dark"] .nu-gallery-filter-btn {
+				background-color: #1E293B;
+				border-color: #334155;
+				color: #CBD5E1;
+			}
+
+			[data-bs-theme="dark"] .nu-gallery-filter-btn:hover {
+				border-color: #34D399;
+				color: #34D399;
+				background-color: rgba(16, 185, 129, 0.14);
+			}
+
+			[data-bs-theme="dark"] .nu-gallery-filter-btn.active {
+				background-color: var(--nu-primary);
+				border-color: #34D399;
+				color: #FFFFFF;
+			}
+
+			/* Penyesuaian Logo PAC Sukun & Tombol Toggle di Dark Mode */
+			.nu-brand-logo {
+				transition: background-color 0.25s ease, padding 0.25s ease, box-shadow 0.25s ease;
+			}
+
+			[data-bs-theme="dark"] .nu-brand-logo,
+			footer .nu-brand-logo {
+				background-color: rgba(255, 255, 255, 0.94);
+				padding: 4px 7px;
+				border-radius: 0.65rem;
+				box-shadow: 0 2px 10px rgba(0, 0, 0, 0.28);
+			}
+
+			[data-bs-theme="dark"] #nu_theme_toggle {
+				background-color: #1E293B !important;
+				border-color: #334155 !important;
+			}
+
+			[data-bs-theme="dark"] #nu_theme_toggle:hover {
+				background-color: #273549 !important;
+				border-color: #34D399 !important;
+			}
+
+			[data-bs-theme="dark"] .border-gray-200 {
+				border-color: #334155 !important;
+			}
+
+			[data-bs-theme="dark"] .text-gray-700 {
+				color: #CBD5E1 !important;
+			}
+
+			[data-bs-theme="dark"] #kt_landing_menu .menu-link {
+				color: #CBD5E1;
+			}
+
+			[data-bs-theme="dark"] #kt_landing_menu .menu-link:hover,
+			[data-bs-theme="dark"] #kt_landing_menu .menu-link.active {
+				color: #34D399 !important;
+			}
+
 			/* Toggle icon visibility based on theme */
 			[data-bs-theme="light"] .theme-icon-sun {
 				display: none !important;
@@ -450,7 +723,7 @@
 
 							<!-- LOGO PAC IPNU IPPNU SUKUN -->
 							<a href="#beranda" class="d-flex align-items-center text-decoration-none gap-2">
-								<img alt="Logo PAC IPNU IPPNU Sukun" src="assets/media/logos/logo_pac_suku.png" class="h-35px h-lg-40px object-fit-contain" />
+								<img alt="Logo PAC IPNU IPPNU Sukun" src="assets/media/logos/logo_pac_suku.png" class="h-35px h-lg-40px object-fit-contain nu-brand-logo" />
 								<div class="d-flex flex-column lh-1 ms-1">
 									<span class="fw-bolder fs-6 text-gray-900">IPNU IPPNU</span>
 									<span class="fw-semibold fs-8 text-nu-primary">PAC Kec. Sukun</span>
@@ -551,7 +824,7 @@
 				<div class="container">
 					<div class="row align-items-center g-10">
 						<!--begin::Kolom Kiri (Teks & CTA)-->
-						<div class="col-lg-7 text-center text-lg-start">
+						<div class="col-lg-6 text-center text-lg-start">
 							<!--begin::Badge-->
 							<div class="mb-5">
 								<span class="badge bg-nu-gold-light text-dark fw-bold fs-7 px-4 py-2 rounded-pill border border-warning border-opacity-50">
@@ -598,23 +871,59 @@
 						</div>
 						<!--end::Kolom Kiri-->
 
-						<!--begin::Kolom Kanan (Visual Hero)-->
-						<div class="col-lg-5">
-							<div class="card border-0 shadow-lg rounded-4 overflow-hidden position-relative">
-								<!-- GAMBAR HERO: Kegiatan Pelajar NU PAC Sukun -->
-								<img src="assets/media/stock/900x600/hero-sukun.jpg" class="w-100 h-300px h-sm-350px object-fit-cover" alt="Kegiatan Pelajar NU PAC Sukun" />
-								<div class="card-body bg-white p-5 d-flex align-items-center justify-content-between">
-									<div>
-										<span class="badge bg-nu-light text-nu-primary fw-bold mb-1">Pelajar NU Sukun</span>
-										<div class="fw-bold text-gray-900 fs-6">Aktif di Sekolah, Pesantren &amp; Kelurahan</div>
+						<!--begin::Kolom Kanan (Visual Hero Showcase IPNU & IPPNU)-->
+						<div class="col-lg-6">
+							<div class="nu-hero-glow-wrap">
+								<div class="card border-0 shadow-lg rounded-4 overflow-hidden position-relative nu-hero-card">
+									<!--begin::Stage Foto Pelantikan IPNU & IPPNU-->
+									<div class="nu-hero-stage" id="nu_hero_showcase">
+										<div class="nu-hero-topbar">
+											<span class="nu-hero-pill-badge">
+												<span class="nu-hero-dot"></span>
+												Pelantikan Pengurus
+											</span>
+											<div class="nu-hero-switcher" role="tablist" aria-label="Pilih Foto Pengurus PAC Sukun">
+												<button type="button" class="nu-hero-switch-btn is-active" data-hero-slide="0" aria-selected="true">IPNU</button>
+												<button type="button" class="nu-hero-switch-btn" data-hero-slide="1" aria-selected="false">IPPNU</button>
+											</div>
+										</div>
+
+										<!-- Slide 1: Pengurus PAC IPNU Sukun -->
+										<a class="nu-hero-slide is-active" data-fslightbox="hero-pelantikan" href="assets/media/galeri/IPNU.JPG" data-title="Pengurus PAC IPNU Kecamatan Sukun" data-subtitle="Pelantikan Pengurus — Belajar, Berjuang, Bertakwa">
+											<img src="assets/media/galeri/IPNU.JPG" alt="Pelantikan Pengurus PAC IPNU Kecamatan Sukun" fetchpriority="high" decoding="async" />
+										</a>
+
+										<!-- Slide 2: Pengurus PAC IPPNU Sukun -->
+										<a class="nu-hero-slide" data-fslightbox="hero-pelantikan" href="assets/media/galeri/IPPNU.JPG" data-title="Pengurus PAC IPPNU Kecamatan Sukun" data-subtitle="Pelantikan Pengurus — Belajar, Berjuang, Bertakwa">
+											<img src="assets/media/galeri/IPPNU.JPG" alt="Pelantikan Pengurus PAC IPPNU Kecamatan Sukun" decoding="async" />
+										</a>
+
+										<!-- Overlay Caption -->
+										<div class="nu-hero-overlay text-white">
+											<div class="fw-bolder fs-5 lh-sm mb-1" id="nu_hero_caption_title">Pengurus PAC IPNU Kecamatan Sukun</div>
+											<div class="fs-7 text-white text-opacity-75" id="nu_hero_caption_sub">Pelantikan Pengurus — Belajar, Berjuang, Bertakwa</div>
+										</div>
+
+										<!-- Progress Bar -->
+										<div class="nu-hero-progress">
+											<div class="nu-hero-progress-bar is-running" id="nu_hero_progress_bar"></div>
+										</div>
 									</div>
-									<span class="symbol symbol-45px symbol-circle bg-nu-gold-light">
-										<i class="ki-duotone ki-award fs-2 text-nu-gold">
-											<span class="path1"></span>
-											<span class="path2"></span>
-											<span class="path3"></span>
-										</i>
-									</span>
+									<!--end::Stage Foto Pelantikan IPNU & IPPNU-->
+
+									<div class="card-body bg-white p-5 d-flex align-items-center justify-content-between gap-3">
+										<div>
+											<span class="badge bg-nu-light text-nu-primary fw-bold mb-1">Pelajar NU Sukun</span>
+											<div class="fw-bold text-gray-900 fs-6">Sinergi Pengurus IPNU &amp; IPPNU Kecamatan Sukun</div>
+										</div>
+										<span class="symbol symbol-45px symbol-circle bg-nu-gold-light flex-shrink-0">
+											<i class="ki-duotone ki-award fs-2 text-nu-gold">
+												<span class="path1"></span>
+												<span class="path2"></span>
+												<span class="path3"></span>
+											</i>
+										</span>
+									</div>
 								</div>
 							</div>
 						</div>
@@ -1069,13 +1378,15 @@
 
 			<!-- =================================================================
 			     SECTION 6: GALERI KEGIATAN
-			     - Grid 3x2 (6 foto dokumentasi) dengan efek hover halus
-			     - Mendukung klik zoom (fslightbox) bawaan Metronic
+			     - Menampilkan 6 foto utama terlebih dahulu dari total 15 dokumentasi asli
+			     - Dilengkapi Filter Kategori (Semua, Kaderisasi, Sosialisasi, Rapat, Ziarah)
+			       serta tombol "Lihat Semua Galeri"
+			     - Rasio seragam 4:3 (object-fit: cover), lazy loading, & zoom fslightbox
 			     ================================================================= -->
 			<section id="galeri" class="py-14 py-lg-20 bg-nu-alt">
 				<div class="container">
 					<!--begin::Heading-->
-					<div class="text-center mb-12">
+					<div class="text-center mb-8">
 						<span class="badge bg-nu-light text-nu-primary fw-bold fs-7 px-3 py-2 mb-3">Dokumentasi</span>
 						<h2 class="fs-2x fs-lg-2hx fw-bolder mb-4 nu-heading-anim">Galeri Kegiatan</h2>
 						<p class="text-gray-600 fs-5 mw-600px mx-auto mb-0">
@@ -1084,87 +1395,221 @@
 					</div>
 					<!--end::Heading-->
 
-					<!--begin::Grid 3x2-->
-					<div class="row g-6">
-						<!--begin::Foto 1-->
-						<div class="col-12 col-sm-6 col-lg-4">
-							<!-- GANTI GAMBAR & CAPTION 1 -->
-							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/kegiatan-makesta.jpg">
-								<img src="assets/media/stock/600x400/kegiatan-makesta.jpg" alt="MAKESTA Raya Kecamatan Sukun" />
+					<!--begin::Filter Kategori-->
+					<div class="d-flex flex-wrap justify-content-center gap-2 gap-sm-3 mb-10" id="nu_gallery_filters" role="tablist" aria-label="Filter Kategori Galeri">
+						<button type="button" class="btn btn-sm rounded-pill fw-bold px-5 py-2 nu-gallery-filter-btn active" data-filter="all">
+							Semua <span class="ms-1 opacity-75">(15)</span>
+						</button>
+						<button type="button" class="btn btn-sm rounded-pill fw-bold px-5 py-2 nu-gallery-filter-btn" data-filter="kaderisasi">
+							Kaderisasi
+						</button>
+						<button type="button" class="btn btn-sm rounded-pill fw-bold px-5 py-2 nu-gallery-filter-btn" data-filter="sosialisasi">
+							Sosialisasi
+						</button>
+						<button type="button" class="btn btn-sm rounded-pill fw-bold px-5 py-2 nu-gallery-filter-btn" data-filter="rapat">
+							Rapat
+						</button>
+						<button type="button" class="btn btn-sm rounded-pill fw-bold px-5 py-2 nu-gallery-filter-btn" data-filter="ziarah">
+							Ziarah
+						</button>
+					</div>
+					<!--end::Filter Kategori-->
+
+					<!--begin::Grid Galeri-->
+					<div class="row g-6" id="nu_gallery_grid">
+						<!--begin::Foto 1 (Utama - Pelantikan IPNU)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col" data-category="kaderisasi" data-featured="true">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/galeri/IPNU.JPG">
+								<img src="assets/media/galeri/IPNU.JPG" alt="Pelantikan Pengurus PAC IPNU Kecamatan Sukun" loading="lazy" />
 								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
-									<div class="fw-bold fs-5">MAKESTA Raya Sukun</div>
-									<div class="fs-7 text-white text-opacity-75">Kaderisasi Awal Pelajar NU</div>
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Kaderisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Pelantikan Pengurus PAC IPNU Sukun</div>
 								</div>
 							</a>
 						</div>
 						<!--end::Foto 1-->
 
-						<!--begin::Foto 2-->
-						<div class="col-12 col-sm-6 col-lg-4">
-							<!-- GANTI GAMBAR & CAPTION 2 -->
-							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/img-2.jpg">
-								<img src="assets/media/stock/600x400/img-2.jpg" alt="Pelantikan & Raker PAC Sukun" />
+						<!--begin::Foto 2 (Utama - Pelantikan IPPNU)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col" data-category="kaderisasi" data-featured="true">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/galeri/IPPNU.JPG">
+								<img src="assets/media/galeri/IPPNU.JPG" alt="Pelantikan Pengurus PAC IPPNU Kecamatan Sukun" loading="lazy" />
 								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
-									<div class="fw-bold fs-5">Pelantikan &amp; Raker</div>
-									<div class="fs-7 text-white text-opacity-75">Sinergi Program Kerja</div>
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Kaderisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Pelantikan Pengurus PAC IPPNU Sukun</div>
 								</div>
 							</a>
 						</div>
 						<!--end::Foto 2-->
 
-						<!--begin::Foto 3-->
-						<div class="col-12 col-sm-6 col-lg-4">
-							<!-- GANTI GAMBAR & CAPTION 3 -->
-							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/img-3.jpg">
-								<img src="assets/media/stock/600x400/img-3.jpg" alt="Rutinan & Kajian Aswaja" />
+						<!--begin::Foto 3 (Utama)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col" data-category="kaderisasi" data-featured="true">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/galeri/makesta_nurul_ulum_putra.jpeg">
+								<img src="assets/media/galeri/makesta_nurul_ulum_putra.jpeg" alt="MAKESTA PK Nurul Ulum Putra" loading="lazy" />
 								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
-									<div class="fw-bold fs-5">Rutinan &amp; Kajian Aswaja</div>
-									<div class="fs-7 text-white text-opacity-75">Departemen Dakwah</div>
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Kaderisasi</span>
+									<div class="fw-bold fs-5 lh-sm">MAKESTA PK Nurul Ulum Putra</div>
 								</div>
 							</a>
 						</div>
 						<!--end::Foto 3-->
 
-						<!--begin::Foto 4-->
-						<div class="col-12 col-sm-6 col-lg-4">
-							<!-- GANTI GAMBAR & CAPTION 4 -->
-							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/kegiatan-turba.jpg">
-								<img src="assets/media/stock/600x400/kegiatan-turba.jpg" alt="Turba Pimpinan Ranting" />
+						<!--begin::Foto 4 (Utama)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col" data-category="rapat" data-featured="true">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/galeri/rapat_pac.jpeg">
+								<img src="assets/media/galeri/rapat_pac.jpeg" alt="Rapat Kerja &amp; Koordinasi PAC Sukun" loading="lazy" />
 								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
-									<div class="fw-bold fs-5">Turba Ranting &amp; Komisariat</div>
-									<div class="fs-7 text-white text-opacity-75">Penguatan Organisasi</div>
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Rapat</span>
+									<div class="fw-bold fs-5 lh-sm">Rapat Kerja &amp; Koordinasi PAC Sukun</div>
 								</div>
 							</a>
 						</div>
 						<!--end::Foto 4-->
 
-						<!--begin::Foto 5-->
-						<div class="col-12 col-sm-6 col-lg-4">
-							<!-- GANTI GAMBAR & CAPTION 5 -->
-							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/kegiatan-porseni.jpg">
-								<img src="assets/media/stock/600x400/kegiatan-porseni.jpg" alt="Pekan Olahraga & Seni Pelajar" />
+						<!--begin::Foto 5 (Utama)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col" data-category="sosialisasi" data-featured="true">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/galeri/sosialisasi_nurul_ulum_putri.jpeg">
+								<img src="assets/media/galeri/sosialisasi_nurul_ulum_putri.jpeg" alt="Sosialisasi PK Nurul Ulum Putri" loading="lazy" />
 								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
-									<div class="fw-bold fs-5">PORSENI Pelajar Sukun</div>
-									<div class="fs-7 text-white text-opacity-75">Seni Budaya &amp; Olahraga</div>
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Sosialisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Sosialisasi PK Nurul Ulum Putri</div>
 								</div>
 							</a>
 						</div>
 						<!--end::Foto 5-->
 
-						<!--begin::Foto 6-->
-						<div class="col-12 col-sm-6 col-lg-4">
-							<!-- GANTI GAMBAR & CAPTION 6 -->
-							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/stock/600x400/img-6.jpg">
-								<img src="assets/media/stock/600x400/img-6.jpg" alt="Pelatihan Media & Jurnalistik" />
+						<!--begin::Foto 6 (Utama)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col" data-category="ziarah" data-featured="true">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" data-fslightbox="galeri-sukun" href="assets/media/galeri/ziaroh_sunan_ampel.jpeg">
+								<img src="assets/media/galeri/ziaroh_sunan_ampel.jpeg" alt="Ziarah Makam Sunan Ampel" loading="lazy" />
 								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
-									<div class="fw-bold fs-5">Kelas Media &amp; Kreatif</div>
-									<div class="fs-7 text-white text-opacity-75">Departemen Media &amp; Pers</div>
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Ziarah</span>
+									<div class="fw-bold fs-5 lh-sm">Ziarah Makam Sunan Ampel</div>
 								</div>
 							</a>
 						</div>
 						<!--end::Foto 6-->
+
+						<!--begin::Foto 7 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="kaderisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/makan_bareng_anggota_pelantikan.jpeg">
+								<img src="assets/media/galeri/makan_bareng_anggota_pelantikan.jpeg" alt="Kebersamaan Anggota Pasca Pelantikan" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Kaderisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Kebersamaan Anggota Pasca Pelantikan</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 7-->
+
+						<!--begin::Foto 8 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="sosialisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/sosialisasi_ranting_bandulan.jpeg">
+								<img src="assets/media/galeri/sosialisasi_ranting_bandulan.jpeg" alt="Sosialisasi Ranting Bandulan" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Sosialisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Sosialisasi Ranting Bandulan</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 8-->
+
+						<!--begin::Foto 7 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="rapat" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/rapat_alumni.jpeg">
+								<img src="assets/media/galeri/rapat_alumni.jpeg" alt="Silaturahmi &amp; Rapat Alumni" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Rapat</span>
+									<div class="fw-bold fs-5 lh-sm">Silaturahmi &amp; Rapat Alumni</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 7-->
+
+						<!--begin::Foto 8 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="sosialisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/sosialisasi_smp_alhidayah.jpeg">
+								<img src="assets/media/galeri/sosialisasi_smp_alhidayah.jpeg" alt="Sosialisasi PK SMP Al-Hidayah" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Sosialisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Sosialisasi PK SMP Al-Hidayah</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 8-->
+
+						<!--begin::Foto 9 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="kaderisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/dokumentasi_pac.jpeg">
+								<img src="assets/media/galeri/dokumentasi_pac.jpeg" alt="Dokumentasi Kegiatan PAC Sukun" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Kaderisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Dokumentasi Kegiatan PAC Sukun</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 9-->
+
+						<!--begin::Foto 10 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="ziarah" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/ziaroh_wali.jpeg">
+								<img src="assets/media/galeri/ziaroh_wali.jpeg" alt="Ziarah Wali" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-gold text-dark fw-bold fs-8 px-2 py-1 mb-2">Ziarah</span>
+									<div class="fw-bold fs-5 lh-sm">Ziarah Wali</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 10-->
+
+						<!--begin::Foto 11 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="sosialisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/sosialisasi_nurul_ulum_putri2.jpeg">
+								<img src="assets/media/galeri/sosialisasi_nurul_ulum_putri2.jpeg" alt="Sosialisasi PK Nurul Ulum Putri (Sesi 2)" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Sosialisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Sosialisasi PK Nurul Ulum Putri (Sesi 2)</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 11-->
+
+						<!--begin::Foto 12 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="sosialisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/sosialisasi_ranting_bandulan2.jpeg">
+								<img src="assets/media/galeri/sosialisasi_ranting_bandulan2.jpeg" alt="Sosialisasi Ranting Bandulan (Sesi 2)" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Sosialisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Sosialisasi Ranting Bandulan (Sesi 2)</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 12-->
+
+						<!--begin::Foto 13 (Tambahan)-->
+						<div class="col-12 col-sm-6 col-lg-4 nu-gallery-col d-none" data-category="sosialisasi" data-featured="false">
+							<a class="d-block nu-gallery-item position-relative shadow-sm" href="assets/media/galeri/sosialisasi_smp_alhidayah2.jpeg">
+								<img src="assets/media/galeri/sosialisasi_smp_alhidayah2.jpeg" alt="Sosialisasi PK SMP Al-Hidayah (Sesi 2)" loading="lazy" />
+								<div class="nu-gallery-caption position-absolute bottom-0 start-0 end-0 p-5 text-white">
+									<span class="badge bg-nu-light text-nu-primary fw-bold fs-8 px-2 py-1 mb-2">Sosialisasi</span>
+									<div class="fw-bold fs-5 lh-sm">Sosialisasi PK SMP Al-Hidayah (Sesi 2)</div>
+								</div>
+							</a>
+						</div>
+						<!--end::Foto 13-->
 					</div>
-					<!--end::Grid 3x2-->
+					<!--end::Grid Galeri-->
+
+					<!--begin::Tombol Lihat Semua Galeri-->
+					<div class="text-center mt-10" id="nu_gallery_more_wrap">
+						<button type="button" id="nu_gallery_toggle_btn" class="btn btn-outline-nu fw-bold px-7 py-3 rounded-3">
+							<i class="ki-duotone ki-picture fs-3 me-2">
+								<span class="path1"></span>
+								<span class="path2"></span>
+							</i>
+							<span id="nu_gallery_toggle_label">Lihat Semua Galeri (15 Foto)</span>
+						</button>
+					</div>
+					<!--end::Tombol Lihat Semua Galeri-->
 				</div>
 			</section>
 			<!--end::Galeri Kegiatan-->
@@ -1182,7 +1627,7 @@
 						<div class="col-lg-5">
 							<!-- LOGO FOOTER PAC IPNU IPPNU SUKUN -->
 							<a href="#beranda" class="d-inline-flex align-items-center text-decoration-none gap-2 mb-5">
-								<img alt="Logo PAC IPNU IPPNU Sukun" src="assets/media/logos/logo_pac_suku.png" class="h-40px object-fit-contain" />
+								<img alt="Logo PAC IPNU IPPNU Sukun" src="assets/media/logos/logo_pac_suku.png" class="h-40px object-fit-contain nu-brand-logo" loading="lazy" />
 								<span class="fw-bolder fs-4 text-white ms-1">PAC IPNU IPPNU Sukun</span>
 							</a>
 							<p class="text-gray-400 fs-6 lh-lg mb-6 mw-400px">
@@ -1190,8 +1635,7 @@
 							</p>
 
 							<!--begin::Tombol WhatsApp Humas-->
-							<!-- GANTI NOMOR WHATSAPP: Ubah 6281234567890 menjadi nomor Humas resmi -->
-							<a href="https://wa.me/6281234567890?text=Assalamualaikum%20Rekan/Rekanita%20Humas%20PAC%20IPNU%20IPPNU%20Sukun" target="_blank" rel="noopener noreferrer" class="btn btn-nu-primary fw-bold px-6 py-3 rounded-3">
+							<a href="https://wa.me/62895417300904?text=Assalamualaikum%20Rekan/Rekanita%20Humas%20PAC%20IPNU%20IPPNU%20Sukun" target="_blank" rel="noopener noreferrer" class="btn btn-nu-primary fw-bold px-6 py-3 rounded-3">
 								<i class="ki-duotone ki-whatsapp fs-3 text-white me-2">
 									<span class="path1"></span>
 									<span class="path2"></span>
@@ -1222,9 +1666,8 @@
 									<span class="path1"></span>
 									<span class="path2"></span>
 								</i>
-								<!-- GANTI EMAIL -->
-								<a href="mailto:pacipnuippnusukun@gmail.com" class="text-gray-400 text-hover-white fs-6">
-									pacipnuippnusukun@gmail.com
+								<a href="mailto:ipnuippnu.pacukun@gmail.com" class="text-gray-400 text-hover-white fs-6">
+									ipnuippnu.pacsukun@gmail.com
 								</a>
 							</div>
 						</div>
@@ -1234,8 +1677,7 @@
 						<div class="col-md-6 col-lg-3">
 							<h4 class="text-white fw-bold fs-5 mb-5">Ikuti Kami</h4>
 							<div class="d-flex flex-column gap-3">
-								<!-- GANTI LINK INSTAGRAM -->
-								<a href="https://instagram.com/pacipnuippnusukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
+								<a href="https://instagram.com/pelajar_sukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
 									<span class="symbol symbol-35px me-3">
 										<span class="symbol-label bg-gray-800 rounded-2">
 											<i class="ki-duotone ki-instagram fs-3 text-nu-gold">
@@ -1244,11 +1686,10 @@
 											</i>
 										</span>
 									</span>
-									Instagram (@pacipnuippnusukun)
+									Instagram (@pelajar_sukun)
 								</a>
 
-								<!-- GANTI LINK YOUTUBE -->
-								<a href="https://youtube.com/@pacipnuippnusukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
+								<a href="https://youtube.com/@pelajarsukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
 									<span class="symbol symbol-35px me-3">
 										<span class="symbol-label bg-gray-800 rounded-2">
 											<i class="ki-duotone ki-youtube fs-3 text-nu-gold">
@@ -1257,11 +1698,10 @@
 											</i>
 										</span>
 									</span>
-									YouTube Channel
+									YouTube (@pelajarsukun)
 								</a>
 
-								<!-- GANTI LINK TIKTOK -->
-								<a href="https://tiktok.com/@pacipnuippnusukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
+								<a href="https://tiktok.com/@pelajarsukun" target="_blank" rel="noopener noreferrer" class="d-flex align-items-center text-gray-400 text-hover-white fs-6">
 									<span class="symbol symbol-35px me-3">
 										<span class="symbol-label bg-gray-800 rounded-2">
 											<i class="ki-duotone ki-music fs-3 text-nu-gold">
@@ -1270,7 +1710,7 @@
 											</i>
 										</span>
 									</span>
-									TikTok (@pacipnuippnusukun)
+									TikTok (@pelajarsukun)
 								</a>
 							</div>
 						</div>
@@ -1355,6 +1795,149 @@
 						var next = current === "dark" ? "light" : "dark";
 						document.documentElement.setAttribute("data-bs-theme", next);
 						localStorage.setItem("pac_sukun_theme", next);
+					});
+				}
+
+				// Hero Showcase: Auto-Crossfade & Switcher IPNU / IPPNU
+				var heroStage = document.getElementById("nu_hero_showcase");
+				if (heroStage) {
+					var heroSlides = heroStage.querySelectorAll(".nu-hero-slide");
+					var heroBtns = heroStage.querySelectorAll(".nu-hero-switch-btn");
+					var heroTitle = document.getElementById("nu_hero_caption_title");
+					var heroSub = document.getElementById("nu_hero_caption_sub");
+					var heroProgress = document.getElementById("nu_hero_progress_bar");
+					var heroIndex = 0;
+					var heroTimer = null;
+					var heroPaused = false;
+
+					function restartHeroProgress() {
+						if (!heroProgress) return;
+						heroProgress.classList.remove("is-running");
+						void heroProgress.offsetWidth;
+						heroProgress.classList.add("is-running");
+					}
+
+					function setHeroSlide(index) {
+						heroIndex = index % heroSlides.length;
+						heroSlides.forEach(function (slide, idx) {
+							slide.classList.toggle("is-active", idx === heroIndex);
+						});
+						heroBtns.forEach(function (btn, idx) {
+							var active = idx === heroIndex;
+							btn.classList.toggle("is-active", active);
+							btn.setAttribute("aria-selected", active ? "true" : "false");
+						});
+						var activeSlide = heroSlides[heroIndex];
+						if (activeSlide && heroTitle && heroSub) {
+							heroTitle.textContent = activeSlide.getAttribute("data-title") || "";
+							heroSub.textContent = activeSlide.getAttribute("data-subtitle") || "";
+						}
+						restartHeroProgress();
+					}
+
+					function startHeroAuto() {
+						clearInterval(heroTimer);
+						heroTimer = setInterval(function () {
+							if (!heroPaused) {
+								setHeroSlide(heroIndex + 1);
+							}
+						}, 4800);
+					}
+
+					heroBtns.forEach(function (btn) {
+						btn.addEventListener("click", function (e) {
+							e.preventDefault();
+							e.stopPropagation();
+							var targetIdx = parseInt(btn.getAttribute("data-hero-slide"), 10) || 0;
+							setHeroSlide(targetIdx);
+							startHeroAuto();
+						});
+					});
+
+					heroStage.addEventListener("mouseenter", function () {
+						heroPaused = true;
+					});
+
+					heroStage.addEventListener("mouseleave", function () {
+						heroPaused = false;
+					});
+
+					startHeroAuto();
+				}
+
+				// Galeri Kegiatan: Filter Kategori & Toggle "Lihat Semua Galeri"
+				var galleryCols = document.querySelectorAll(".nu-gallery-col");
+				var filterBtns = document.querySelectorAll(".nu-gallery-filter-btn");
+				var toggleBtn = document.getElementById("nu_gallery_toggle_btn");
+				var toggleLabel = document.getElementById("nu_gallery_toggle_label");
+				var moreWrap = document.getElementById("nu_gallery_more_wrap");
+				var activeFilter = "all";
+				var showAllInAllMode = false;
+
+				function renderGallery(animate) {
+					galleryCols.forEach(function (col) {
+						var cat = col.getAttribute("data-category");
+						var isFeatured = col.getAttribute("data-featured") === "true";
+						var link = col.querySelector("a.nu-gallery-item");
+						var shouldShow = false;
+
+						if (activeFilter === "all") {
+							shouldShow = showAllInAllMode ? true : isFeatured;
+						} else {
+							shouldShow = cat === activeFilter;
+						}
+
+						if (shouldShow) {
+							col.classList.remove("d-none");
+							if (animate) {
+								col.classList.remove("is-revealing");
+								void col.offsetWidth;
+								col.classList.add("is-revealing");
+							}
+							if (link) link.setAttribute("data-fslightbox", "galeri-sukun");
+						} else {
+							col.classList.add("d-none");
+							col.classList.remove("is-revealing");
+							if (link) link.removeAttribute("data-fslightbox");
+						}
+					});
+
+					if (moreWrap && toggleLabel) {
+						if (activeFilter === "all") {
+							moreWrap.classList.remove("d-none");
+							toggleLabel.textContent = showAllInAllMode
+								? "Tampilkan Lebih Sedikit"
+								: "Lihat Semua Galeri (" + galleryCols.length + " Foto)";
+						} else {
+							moreWrap.classList.add("d-none");
+						}
+					}
+
+					if (typeof window.refreshFsLightbox === "function") {
+						window.refreshFsLightbox();
+					}
+				}
+
+				filterBtns.forEach(function (btn) {
+					btn.addEventListener("click", function () {
+						activeFilter = btn.getAttribute("data-filter") || "all";
+						filterBtns.forEach(function (b) {
+							b.classList.toggle("active", b === btn);
+						});
+						renderGallery(true);
+					});
+				});
+
+				if (toggleBtn) {
+					toggleBtn.addEventListener("click", function () {
+						showAllInAllMode = !showAllInAllMode;
+						renderGallery(true);
+						if (!showAllInAllMode) {
+							var galeriSection = document.getElementById("galeri");
+							if (galeriSection) {
+								galeriSection.scrollIntoView({ behavior: "smooth", block: "start" });
+							}
+						}
 					});
 				}
 			});
